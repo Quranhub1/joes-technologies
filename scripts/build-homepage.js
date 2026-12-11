@@ -2,7 +2,10 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
-const head = fs.readFileSync(path.join(root, "components/head.html"), "utf8").replace(/\\r?\\n/g, "\\n").trim();
+const head = fs.readFileSync(path.join(root, "components/head.html"), "utf8")
+  .split(/\r?\n/)
+  .join("\n")
+  .trim();
 
 const output = [
   "<!DOCTYPE html>",
