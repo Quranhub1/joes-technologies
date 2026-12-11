@@ -2,30 +2,30 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
-const read = (file) => fs.readFileSync(path.join(root, file), "utf8").trim();
-const sections = [
-  "components/sections/hero.html",
-  "components/sections/services.html",
-  "components/sections/about.html",
-  "components/sections/work.html",
-  "components/sections/contact.html"
-].map(read);
+const head = fs.readFileSync(path.join(root, "components/head.html"), "utf8")
+  .split(/\r?\n/)
+  .join("\n")
+  .trim();
 
 const output = [
   "<!DOCTYPE html>",
   '<html lang="en">',
-  read("components/head.html"),
+  head,
   "<body>",
-  read("components/header.html"),
+  '<div id="site-header"></div>',
   '<main id="home">',
-  ...sections,
+  '  <div id="hero-section"></div>',
+  '  <div id="services-section"></div>',
+  '  <div id="about-section"></div>',
+  '  <div id="work-section"></div>',
+  '  <div id="contact-section"></div>',
   "</main>",
-  read("components/footer.html"),
-  '<script type="module" src="assets/js/main.js"></script>',
+  '<div id="site-footer"></div>',
+  '<script type="module" src="assets/js/modules/section-loader.js"></script>',
   "</body>",
   "</html>",
   ""
 ].join("\n");
 
 fs.writeFileSync(path.join(root, "index.html"), output, "utf8");
-console.log("Built index.html from reusable HTML components.");
+console.log("Built lightweight index.html with separately loaded homepage sections.");

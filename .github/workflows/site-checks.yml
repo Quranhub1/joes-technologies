@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Assemble homepage from HTML components
+      - name: Build lightweight homepage shell
         run: node scripts/build-homepage.js
 
       - name: Ensure generated homepage is committed
@@ -74,11 +74,8 @@ jobs:
           console.log(`Validated ${htmlFiles.length} HTML files, ${cssFiles.length} CSS files and their local references / JSON-LD.`);
           NODE
 
-      - name: Check build script syntax
-        run: node --check scripts/build-homepage.js
-
       - name: Check JavaScript syntax
         run: |
-          find assets/js -type f -name '*.js' -print0 | while IFS= read -r -d '' file; do
+          find assets/js scripts -type f -name '*.js' -print0 | while IFS= read -r -d '' file; do
             node --check "$file"
           done
