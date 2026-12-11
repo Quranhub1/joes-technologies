@@ -14,13 +14,25 @@ The official website for **JOES TECHNOLOGIES**. This repository contains a light
 - Native JavaScript ES modules
 - JSON-LD structured data for the homepage and service pages
 - XML sitemap and robots.txt
-- No framework, package manager, compilation step, or server-side runtime is required for the current static site
+- No frontend framework or server-side runtime is required. A small Node.js build script assembles reusable HTML source components into the static, crawlable homepage before publishing.
 
 ## Project structure
 
 ```text
 .
-├── index.html
+├── index.html                 # Generated homepage (do not edit directly)
+├── components/
+│   ├── head.html
+│   ├── header.html
+│   ├── footer.html
+│   └── sections/
+│       ├── hero.html
+│       ├── services.html
+│       ├── about.html
+│       ├── work.html
+│       └── contact.html
+├── scripts/
+│   └── build-homepage.js
 ├── privacy.html
 ├── terms.html
 ├── robots.txt
@@ -51,6 +63,10 @@ The official website for **JOES TECHNOLOGIES**. This repository contains a light
 │           └── year.js
 └── site-images/
 ```
+
+## Homepage HTML components
+
+The homepage is authored in reusable files under `components/`. Edit the relevant section file, then run `node scripts/build-homepage.js` from the repository root. This regenerates the root `index.html`, which is the file served to visitors and search engines. The generated page keeps the complete homepage HTML in the initial response; it does not fetch sections in the browser. Commit both the component source and regenerated `index.html`.
 
 ## Run locally
 
@@ -100,7 +116,7 @@ Run the command from the repository root. Opening the HTML files directly with `
 
 ## Deployment
 
-Upload the repository's static files while preserving the directory structure. The hosting service must serve the root `index.html`, the `assets/` directory, the `services/` pages, and the `site-images/` directory. No build output is required for this version of the site.
+Upload the repository's static files while preserving the directory structure. The hosting service must serve the root `index.html`, the `assets/` directory, the `services/` pages, and the `site-images/` directory. After editing homepage components, run `node scripts/build-homepage.js` and upload the regenerated root `index.html` together with the repository's static files.
 
 ## Project status
 

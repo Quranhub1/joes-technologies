@@ -22,6 +22,12 @@ jobs:
         with:
           node-version: 22
 
+      - name: Assemble homepage from HTML components
+        run: node scripts/build-homepage.js
+
+      - name: Ensure generated homepage is committed
+        run: git diff --exit-code -- index.html
+
       - name: Validate HTML references, CSS imports and JSON-LD
         run: |
           node <<'NODE'
