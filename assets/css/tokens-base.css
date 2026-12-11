@@ -1,0 +1,2 @@
+:root{--bg:#0b1020;--panel:#111a2e;--panel2:#151f35;--text:#f4f7ff;--muted:#aab5ca;--line:rgba(255,255,255,.1);--cyan:#64e3d2;--blue:#7798ff;--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(79,113,220,.18),transparent 34%),radial-gradient(ellipse at 0% 35%,rgba(60,210,190,.1),transparent 30%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.65}
