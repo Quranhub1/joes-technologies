@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Assemble homepage from HTML components
+      - name: Build lightweight homepage shell
         run: node scripts/build-homepage.js
 
       - name: Ensure generated homepage is committed
@@ -46,39 +46,36 @@ jobs:
           const cssFiles = files.filter((file) => file.endsWith('.css'));
           const resolveLocal = (from, value) => {
             const clean = value.split(/[?#]/)[0];
-            if (!clean || clean.startsWith('#') || /^(?:[a-z]+:)?\/\//i.test(clean) || /^(?:data:|mailto:|tel:|javascript:)/i.test(clean)) return null;
+            if (!clean || clean.startsWith('#') || /^(?:[a-z]+:)?\\/\\//i.test(clean) || /^(?:data:|mailto:|tel:|javascript:)/i.test(clean)) return null;
             return clean.startsWith('/') ? path.resolve(root, '.' + clean) : path.resolve(path.dirname(from), clean);
           };
           for (const file of htmlFiles) {
             const source = fs.readFileSync(file, 'utf8');
-            for (const match of source.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/gi)) {
+            for (const match of source.matchAll(/\\b(?:src|href)\\s*=\\s*["']([^"']+)["']/gi)) {
               const target = resolveLocal(file, match[1]);
               if (target && !fs.existsSync(target)) failures.push(`${path.relative(root, file)}: missing ${match[1]}`);
             }
-            for (const match of source.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+            for (const match of source.matchAll(/<script\\b[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)) {
               try { JSON.parse(match[1]); }
               catch (error) { failures.push(`${path.relative(root, file)}: invalid JSON-LD (${error.message})`); }
             }
           }
           for (const file of cssFiles) {
             const source = fs.readFileSync(file, 'utf8');
-            for (const match of source.matchAll(/@import\s+(?:url\()?\s*["']([^"']+)["']/gi)) {
+            for (const match of source.matchAll(/@import\\s+(?:url\\()?\\s*["']([^"']+)["']/gi)) {
               const target = resolveLocal(file, match[1]);
               if (target && !fs.existsSync(target)) failures.push(`${path.relative(root, file)}: missing CSS import ${match[1]}`);
             }
           }
           if (failures.length) {
-            console.error(failures.join('\n'));
+            console.error(failures.join('\\n'));
             process.exit(1);
           }
           console.log(`Validated ${htmlFiles.length} HTML files, ${cssFiles.length} CSS files and their local references / JSON-LD.`);
           NODE
 
-      - name: Check build script syntax
-        run: node --check scripts/build-homepage.js
-
       - name: Check JavaScript syntax
         run: |
-          find assets/js -type f -name '*.js' -print0 | while IFS= read -r -d '' file; do
+          find assets/js scripts -type f -name '*.js' -print0 | while IFS= read -r -d '' file; do
             node --check "$file"
           done
