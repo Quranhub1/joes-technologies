@@ -22,6 +22,12 @@ jobs:
         with:
           node-version: 22
 
+      - name: Assemble homepage from HTML components
+        run: node scripts/build-homepage.js
+
+      - name: Ensure generated homepage is committed
+        run: git diff --exit-code -- index.html
+
       - name: Validate HTML references, CSS imports and JSON-LD
         run: |
           node <<'NODE'
@@ -36,7 +42,7 @@ jobs:
               return entry.isDirectory() ? walk(full) : [full];
             });
           const files = walk(root);
-          const htmlFiles = files.filter((file) => file.endsWith('.html'));
+          const htmlFiles = files.filter((file) => file.endsWith('.html') && !path.relative(root, file).startsWith(`components${path.sep}`));
           const cssFiles = files.filter((file) => file.endsWith('.css'));
           const resolveLocal = (from, value) => {
             const clean = value.split(/[?#]/)[0];
@@ -67,6 +73,9 @@ jobs:
           }
           console.log(`Validated ${htmlFiles.length} HTML files, ${cssFiles.length} CSS files and their local references / JSON-LD.`);
           NODE
+
+      - name: Check build script syntax
+        run: node --check scripts/build-homepage.js
 
       - name: Check JavaScript syntax
         run: |
