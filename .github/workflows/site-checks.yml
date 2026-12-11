@@ -41,7 +41,7 @@ jobs:
           const resolveLocal = (from, value) => {
             const clean = value.split(/[?#]/)[0];
             if (!clean || clean.startsWith('#') || /^(?:[a-z]+:)?\/\//i.test(clean) || /^(?:data:|mailto:|tel:|javascript:)/i.test(clean)) return null;
-            return path.resolve(path.dirname(from), clean.startsWith('/') ? '.' + clean : clean);
+            return clean.startsWith('/') ? path.resolve(root, '.' + clean) : path.resolve(path.dirname(from), clean);
           };
           for (const file of htmlFiles) {
             const source = fs.readFileSync(file, 'utf8');
