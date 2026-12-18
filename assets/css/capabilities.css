@@ -112,3 +112,14 @@
 .contact-visual figcaption small{margin-top:3px;color:#c1cede;font-size:11px}
 @media(max-width:760px){.contact-layout{grid-template-columns:1fr}.contact-visual{min-height:clamp(230px,58vw,360px)}}
 @media(prefers-reduced-motion:reduce){.contact-visual img{transition:none}.contact-visual:hover img{transform:none}}
+
+
+/* Scroll-triggered motion for the process, values, FAQ, about and contact sections. */
+.scroll-reveal{opacity:0;filter:blur(3px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s ease;will-change:opacity,transform}
+.scroll-reveal.reveal-up{transform:translate3d(0,42px,0)}
+.scroll-reveal.reveal-left{transform:translate3d(-54px,0,0)}
+.scroll-reveal.reveal-right{transform:translate3d(54px,0,0)}
+.scroll-reveal.is-visible{opacity:1;filter:blur(0);transform:translate3d(0,0,0)}
+.process-steps li.scroll-reveal,.why-grid article.scroll-reveal,.faq-list details.scroll-reveal{transition-delay:var(--reveal-delay,0ms)}
+.process-steps li.scroll-reveal:hover,.why-grid article.scroll-reveal:hover{transition-delay:0ms}
+@media(prefers-reduced-motion:reduce){.scroll-reveal,.scroll-reveal.reveal-up,.scroll-reveal.reveal-left,.scroll-reveal.reveal-right{opacity:1;filter:none;transform:none;transition:none;will-change:auto}}
