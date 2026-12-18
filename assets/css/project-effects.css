@@ -60,3 +60,24 @@
       .project,.project h3,.project-top>span[aria-hidden="true"],.project a,.project::before{transition:none}
       .project:hover,.project:focus-within,.project:hover h3,.project:focus-within h3,.project a:hover,.project a:focus-visible{transform:none}
     }
+
+    
+    /* Scroll-triggered alternating project-card entrances */
+    .project.project-reveal{
+      animation:none;
+      opacity:0;
+      transition:opacity .75s ease,transform .75s cubic-bezier(.2,.75,.25,1),border-color .3s ease,box-shadow .38s ease,background .3s ease;
+      transition-delay:var(--reveal-delay,0ms);
+    }
+    .project.project-reveal.reveal-from-left{transform:translate3d(-64px,18px,0)}
+    .project.project-reveal.reveal-from-right{transform:translate3d(64px,18px,0)}
+    .project.project-reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
+    .project.project-reveal.is-visible:hover,.project.project-reveal.is-visible:focus-within{transform:translate3d(0,-10px,0) scale(1.018)}
+    .project.project-reveal:nth-child(4n+2){--reveal-delay:90ms}
+    .project.project-reveal:nth-child(4n+3){--reveal-delay:180ms}
+    .project.project-reveal:nth-child(4n){--reveal-delay:270ms}
+    @media(prefers-reduced-motion:reduce){
+      .project.project-reveal,.project.project-reveal.reveal-from-left,.project.project-reveal.reveal-from-right{
+        opacity:1;transform:none;transition:none;
+      }
+    }
