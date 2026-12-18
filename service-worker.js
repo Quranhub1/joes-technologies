@@ -70,7 +70,7 @@ self.addEventListener("fetch", (event) => {
         }
         return response;
       });
-      return cached || networkUpdate;
+      return cached || networkUpdate.catch(() => caches.match("./"));
     })
   );
 });
