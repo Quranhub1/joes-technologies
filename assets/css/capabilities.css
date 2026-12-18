@@ -61,3 +61,19 @@
 @media(max-width:560px){.process-steps{grid-template-columns:1fr 1fr}.process-steps li{min-height:185px;padding:17px 14px}.why-grid{grid-template-columns:1fr}.hero-proof{gap:9px 14px}.hero-proof span{font-size:11px}}
 @media(max-width:380px){.process-steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.process-steps li,.why-grid article,.faq-list details{transition:none}.process-steps li:hover,.why-grid article:hover{transform:none}}
+
+/* Editorial image gallery for the breadth of Joes Technologies services */
+.capability-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(190px,21vw,265px);gap:14px;margin:0 0 64px}
+.capability-tile{position:relative;isolation:isolate;min-width:0;overflow:hidden;border:1px solid rgba(100,227,210,.2);border-radius:17px;background:#0a1325;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.capability-tile-wide{grid-column:span 2;grid-row:span 2}
+.capability-tile:after{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(180deg,rgba(5,10,22,.04) 18%,rgba(5,10,22,.35) 48%,rgba(5,10,22,.94) 100%),linear-gradient(135deg,rgba(21,190,190,.12),transparent 55%);pointer-events:none}
+.capability-tile img{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82) brightness(.78);transition:transform .65s cubic-bezier(.2,.75,.25,1),filter .65s ease}
+.capability-tile:hover img{transform:scale(1.07);filter:saturate(1.05) brightness(.92)}
+.capability-tile-caption{position:absolute;z-index:1;right:0;bottom:0;left:0;padding:20px 19px;color:#fff}
+.capability-tile-caption>span{display:inline-block;margin-bottom:8px;color:#72e8db;font:700 10px 'Space Grotesk',sans-serif;letter-spacing:.16em}
+.capability-tile-caption h3{margin:0 0 5px;font:700 clamp(16px,1.8vw,22px) 'Space Grotesk',sans-serif;letter-spacing:-.04em}
+.capability-tile-caption p{max-width:38ch;margin:0;color:rgba(235,243,255,.8);font-size:12px;line-height:1.55}
+.capability-tile:hover{border-color:rgba(100,227,210,.58);box-shadow:0 17px 38px rgba(0,0,0,.26),0 0 24px rgba(100,227,210,.09)}
+@media(max-width:760px){.capability-gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:220px;gap:11px}.capability-tile-wide{grid-column:span 2;grid-row:span 1}}
+@media(max-width:430px){.capability-gallery{grid-auto-rows:185px;gap:9px}.capability-tile-caption{padding:14px}.capability-tile-caption h3{font-size:16px}.capability-tile-caption p{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.capability-tile img{transition:none}.capability-tile:hover img{transform:none}}
