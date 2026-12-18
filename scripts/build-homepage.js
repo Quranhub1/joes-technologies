@@ -1,31 +1,20 @@
 const fs = require("node:fs");
 const path = require("node:path");
-
 const root = path.resolve(__dirname, "..");
-const head = fs.readFileSync(path.join(root, "components/head.html"), "utf8")
-  .split(/\r?\n/)
-  .join("\n")
-  .trim();
-
+const read = (file) => fs.readFileSync(path.join(root, file), "utf8").trim();
+const head = read("components/head.html");
+const header = read("components/header.html");
+const hero = read("components/sections/hero.html");
+const services = read("components/sections/services.html");
+const about = read("components/sections/about.html");
+const work = read("components/sections/work.html");
+const contact = read("components/sections/contact.html");
+const footer = read("components/footer.html");
 const output = [
-  "<!DOCTYPE html>",
-  '<html lang="en">',
-  head,
-  "<body>",
-  '<div id="site-header"></div>',
-  '<main id="home">',
-  '  <div id="hero-section"></div>',
-  '  <div id="services-section"></div>',
-  '  <div id="about-section"></div>',
-  '  <div id="work-section"></div>',
-  '  <div id="contact-section"></div>',
-  "</main>",
-  '<div id="site-footer"></div>',
-  '<script type="module" src="assets/js/modules/section-loader.js"></script>',
-  "</body>",
-  "</html>",
-  ""
+  "<!DOCTYPE html>", '<html lang="en">', head, header,
+  '<main id="home">', hero, services, about, work, contact, "</main>",
+  footer, '<script type="module" src="assets/js/main.js"></script>',
+  "</body>", "</html>", ""
 ].join("\n");
-
 fs.writeFileSync(path.join(root, "index.html"), output, "utf8");
-console.log("Built lightweight index.html with separately loaded homepage sections.");
+console.log("Built crawlable homepage with all primary content present in the initial HTML.");
