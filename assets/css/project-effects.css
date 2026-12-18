@@ -81,3 +81,56 @@
         opacity:1;transform:none;transition:none;
       }
     }
+
+    /* Glowing contact action cards */
+    .contact-actions .contact-link,
+    .contact-details a{
+      position:relative;
+      isolation:isolate;
+      overflow:hidden;
+      border:1px solid rgba(100,227,210,.24);
+      box-shadow:0 5px 18px rgba(0,0,0,.16);
+      transition:transform .32s cubic-bezier(.2,.75,.25,1),border-color .32s ease,box-shadow .32s ease,background .32s ease,color .25s ease;
+    }
+    .contact-actions .contact-link::before,
+    .contact-details a::before{
+      content:"";
+      position:absolute;
+      z-index:-1;
+      inset:-1px;
+      opacity:0;
+      pointer-events:none;
+      background:radial-gradient(circle at 50% 0%,rgba(100,227,210,.2),transparent 72%);
+      transition:opacity .32s ease;
+    }
+    .contact-actions .contact-link:hover,
+    .contact-actions .contact-link:focus-visible,
+    .contact-details a:hover,
+    .contact-details a:focus-visible{
+      transform:translateY(-5px);
+      border-color:rgba(100,227,210,.78);
+      background:linear-gradient(135deg,rgba(100,227,210,.13),rgba(119,152,255,.12));
+      box-shadow:0 10px 26px rgba(0,0,0,.22),0 0 18px rgba(100,227,210,.2),0 0 34px rgba(100,227,210,.1);
+      outline:none;
+    }
+    .contact-actions .contact-link:hover::before,
+    .contact-actions .contact-link:focus-visible::before,
+    .contact-details a:hover::before,
+    .contact-details a:focus-visible::before{opacity:1}
+    .contact-actions .contact-link .contact-icon,
+    .contact-details a .contact-icon{transition:filter .3s ease,transform .3s ease}
+    .contact-actions .contact-link:hover .contact-icon,
+    .contact-actions .contact-link:focus-visible .contact-icon,
+    .contact-details a:hover .contact-icon,
+    .contact-details a:focus-visible .contact-icon{
+      filter:drop-shadow(0 0 5px currentColor);
+      transform:scale(1.08);
+    }
+    @media(prefers-reduced-motion:reduce){
+      .contact-actions .contact-link,.contact-details a,
+      .contact-actions .contact-link::before,.contact-details a::before,
+      .contact-actions .contact-link .contact-icon,.contact-details a .contact-icon{transition:none}
+      .contact-actions .contact-link:hover,.contact-actions .contact-link:focus-visible,
+      .contact-details a:hover,.contact-details a:focus-visible{transform:none}
+    }
+
