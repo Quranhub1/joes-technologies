@@ -1,4 +1,4 @@
-const CACHE_VERSION = "joes-tech-v3";
+const CACHE_VERSION = "joes-tech-v4";
 const CORE_ASSETS = [
   "./",
   "./assets/css/main.css",
@@ -17,6 +17,13 @@ const CORE_ASSETS = [
   "./site-images/image1.webp",
   "./site-images/image2.webp"
 ];
+
+async function cacheSuccessfulResponse(cache, request, response) {
+  if (response && response.ok && (response.type === "basic" || response.type === "default")) {
+    await cache.put(request, response.clone());
+  }
+  return response;
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -44,33 +51,45 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_VERSION).then((cache) => cache.put("./", copy));
-          }
-          return response;
-        })
-        .catch(async () => (await caches.match(request)) || (await caches.match("./")))
-    );
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_VERSION);
+      const cachedPage = await cache.match("./");
+      const networkUpdate = fetch(request)
+        .then((response) => cacheSuccessfulResponse(cache, "./", response))
+        .catch(() => null);
+
+      // Serve the last known page immediately; refresh it in the background.
+      if (cachedPage) {
+        event.waitUntil(networkUpdate);
+        return cachedPage;
+      }
+
+      return (await networkUpdate) || Response.error();
+    })());
     return;
   }
 
-  const isStaticAsset = /\.(?:css|js|mjs|png|jpe?g|webp|svg|woff2?|ttf|ico)$/i.test(url.pathname);
+  const isStaticAsset = /\\.(?:css|js|mjs|png|jpe?g|webp|svg|woff2?|ttf|ico)$/i.test(url.pathname);
   if (!isStaticAsset) return;
 
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      const networkUpdate = fetch(request).then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
-        }
-        return response;
-      });
-      return cached || networkUpdate.catch(() => caches.match("./"));
-    })
-  );
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_VERSION);
+    const cachedAsset = await cache.match(request);
+
+    if (cachedAsset) {
+      // Return cached CSS/JS/images without waiting for the network.
+      event.waitUntil(
+        fetch(request)
+          .then((response) => cacheSuccessfulResponse(cache, request, response))
+          .catch(() => null)
+      );
+      return cachedAsset;
+    }
+
+    try {
+      return await cacheSuccessfulResponse(cache, request, await fetch(request));
+    } catch {
+      return Response.error();
+    }
+  })());
 });
