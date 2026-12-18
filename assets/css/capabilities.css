@@ -96,3 +96,19 @@
 @media(max-width:900px){.hero .hero-layout{grid-template-columns:minmax(0,1fr) minmax(260px,.82fr);gap:28px}.hero-visual{min-height:390px}.hero-copy h1{font-size:clamp(40px,6vw,62px)}}
 @media(max-width:680px){.hero .hero-layout{grid-template-columns:1fr;gap:30px}.hero-copy h1{font-size:clamp(42px,11vw,62px)}.hero-visual{min-height:clamp(260px,68vw,390px);max-height:420px}.hero-note{margin-top:32px}}
 @media(prefers-reduced-motion:reduce){.hero-visual img{transition:none}.hero-visual:hover img{transform:none}}
+
+/* Contact section: assistance image paired with direct contact options */
+.contact-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.82fr);align-items:center;gap:clamp(28px,5vw,62px)}
+.contact-copy{min-width:0}
+.contact-copy>p{max-width:620px}
+.contact-visual{position:relative;isolation:isolate;min-width:0;min-height:350px;margin:0;overflow:hidden;border:1px solid rgba(100,227,210,.3);border-radius:20px;background:#0b1528;box-shadow:0 20px 50px rgba(0,0,0,.24),0 0 30px rgba(100,227,210,.07)}
+.contact-visual:after{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(180deg,rgba(5,10,22,.02) 25%,rgba(5,10,22,.78) 100%);pointer-events:none}
+.contact-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.78) saturate(.85);transition:transform .65s ease,filter .65s ease}
+.contact-visual:hover img{transform:scale(1.055);filter:brightness(.94) saturate(1)}
+.contact-visual figcaption{position:absolute;z-index:1;right:15px;bottom:15px;left:15px;display:flex;align-items:center;gap:12px;padding:14px 15px;border:1px solid rgba(255,255,255,.2);border-radius:13px;background:rgba(8,16,31,.78);backdrop-filter:blur(12px);color:#fff}
+.contact-visual-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:11px;background:rgba(100,227,210,.15);color:var(--cyan);font-size:20px}
+.contact-visual figcaption strong,.contact-visual figcaption small{display:block}
+.contact-visual figcaption strong{font:700 14px 'Space Grotesk',sans-serif}
+.contact-visual figcaption small{margin-top:3px;color:#c1cede;font-size:11px}
+@media(max-width:760px){.contact-layout{grid-template-columns:1fr}.contact-visual{min-height:clamp(230px,58vw,360px)}}
+@media(prefers-reduced-motion:reduce){.contact-visual img{transition:none}.contact-visual:hover img{transform:none}}
