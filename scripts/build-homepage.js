@@ -8,11 +8,12 @@ const hero = read("components/sections/hero.html");
 const services = read("components/sections/services.html");
 const about = read("components/sections/about.html");
 const work = read("components/sections/work.html");
+const knowledge = read("components/sections/knowledge.html");
 const contact = read("components/sections/contact.html");
 const footer = read("components/footer.html");
 const output = [
   "<!DOCTYPE html>", '<html lang="en">', head, header,
-  '<main id="home">', hero, services, about, work, contact, "</main>",
+  '<main id="home">', hero, services, about, work, knowledge, contact, "</main>",
   footer, '<script type="module" src="assets/js/main.js"></script>',
   "</body>", "</html>", ""
 ].join("\n");
