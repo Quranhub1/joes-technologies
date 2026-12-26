@@ -14,3 +14,6 @@
     @keyframes bubbleRise{0%{transform:translate3d(0,0,0) scale(.72);opacity:0}10%{opacity:.62}48%{transform:translate3d(22px,-48vh,0) scale(1);opacity:.46}88%{opacity:.32}100%{transform:translate3d(-16px,-112vh,0) scale(.82);opacity:0}}
     @media(prefers-reduced-motion:reduce){.water-ripple,.water-bubble{animation:none!important;display:none}}
     a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}.topbar{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+/* Fixed technology backdrop: stays stationary while page content scrolls. */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(180deg,rgba(7,12,27,.88),rgba(7,12,27,.94)),url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2400&q=85");background-position:center;background-size:cover;background-repeat:no-repeat;transform:translateZ(0)}
+@media(prefers-reduced-motion:reduce){body::before{transform:none}}
