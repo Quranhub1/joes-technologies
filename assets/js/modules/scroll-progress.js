@@ -9,7 +9,7 @@ progress.setAttribute("aria-valuenow", "0");
 const fill = document.createElement("span");
 fill.className = "scroll-progress__fill";
 progress.append(fill);
-document.body.append(progress);
+document.documentElement.append(progress);
 
 let framePending = false;
 
