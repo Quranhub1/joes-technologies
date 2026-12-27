@@ -1,4 +1,4 @@
-const CACHE_VERSION = "joes-tech-v8";
+const CACHE_VERSION = "joes-tech-v9";
 const CORE_ASSETS = [
   "./",
   "./assets/css/main.css",
