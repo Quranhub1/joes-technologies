@@ -1,0 +1,9 @@
+/* Contact-page primary navigation: clear, tactile button treatment. */
+body.contact-page .nav{gap:16px}
+body.contact-page .links{gap:8px;padding:7px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(10,17,34,.72);}
+body.contact-page .links a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 13px;border:1px solid transparent;border-radius:9px;color:#c2cce0;font-size:13px;font-weight:650;line-height:1;text-decoration:none;white-space:nowrap;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+body.contact-page .links a:hover{color:#f4f7ff;background:rgba(100,227,210,.09);border-color:rgba(100,227,210,.22);transform:translateY(-1px)}
+body.contact-page .links a[aria-current="page"]{color:#07131d;background:var(--cyan);border-color:var(--cyan);box-shadow:0 5px 18px rgba(100,227,210,.16)}
+body.contact-page .links a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:800px){body.contact-page .links{flex:1 0 100%;width:100%;order:3;gap:7px;padding:7px;overflow-x:auto;scrollbar-width:thin}body.contact-page .links a{flex:0 0 auto}}
+@media(max-width:560px){body.contact-page .links{display:flex;flex-wrap:nowrap}body.contact-page .links a{min-height:38px;padding:9px 11px;font-size:12px}}
