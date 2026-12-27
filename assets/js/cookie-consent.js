@@ -83,11 +83,15 @@
 
   const settings = make("button", { type: "button", className: "cookie-settings-link" }, "Cookie settings");
   settings.addEventListener("click", () => openPanel(true));
+  const policyLink = make("a", { className: "cookie-settings-link", href: "/cookies/" }, "Cookie Policy");
   const footer = document.querySelector("footer .footer-legal, footer nav, footer .wrap");
-  if (footer) footer.append(settings);
+  if (footer) footer.append(policyLink, settings);
   else {
     settings.classList.add("cookie-settings-floating");
-    document.body.append(settings);
+    policyLink.classList.add("cookie-settings-floating");
+    policyLink.style.left = "auto";
+    policyLink.style.right = "12px";
+    document.body.append(policyLink, settings);
   }
 
   function openPanel(showDetails = false) {
