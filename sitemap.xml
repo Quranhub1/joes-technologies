@@ -25,4 +25,8 @@
   <url><loc>https://joestechnologies.linkpc.net/cookies/</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://joestechnologies.linkpc.net/projects/spchs-website/</loc><lastmod>2026-12-27</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
   
+  <url><loc>https://joestechnologies.linkpc.net/industries/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://joestechnologies.linkpc.net/technologies/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://joestechnologies.linkpc.net/faq/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://joestechnologies.linkpc.net/project-planner/</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
