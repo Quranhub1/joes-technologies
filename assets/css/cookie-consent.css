@@ -15,3 +15,5 @@
 .cookie-settings-link:hover{color:#70e1d0}.cookie-settings-floating{position:fixed;z-index:9998;left:12px;bottom:12px;background:#0c1425;border:1px solid #35445d;border-radius:7px;padding:8px 10px;color:#dce6f5}
 @media(max-width:760px){.cookie-panel{left:10px;right:10px;bottom:10px;border-radius:14px}.cookie-panel-inner{display:block;padding:18px}.cookie-actions{margin-top:15px;display:grid;grid-template-columns:1fr 1fr}.cookie-confirm{grid-column:1/-1}.cookie-btn{padding:12px}.cookie-details{padding:14px 18px 18px}.cookie-settings-link{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.cookie-btn{transition:none}.cookie-btn:hover{transform:none}}
+
+.cookie-policy-open{appearance:none;border:1px solid #53627b;background:#132039;color:#eaf3ff;border-radius:8px;padding:10px 15px;font:600 13px "DM Sans",Arial,sans-serif;cursor:pointer}.cookie-policy-open:hover{border-color:#75e1d0;color:#75e1d0}
