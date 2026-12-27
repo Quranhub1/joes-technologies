@@ -1,4 +1,4 @@
-const CACHE_VERSION = "joes-tech-v5";
+const CACHE_VERSION = "joes-tech-v6";
 const CORE_ASSETS = [
   "./",
   "./assets/css/main.css",
@@ -54,12 +54,16 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_VERSION);
-      const cachedPage = await cache.match("./");
+      const scopePath = new URL(self.registration.scope).pathname;
+      const requestPath = url.pathname;
+      const isHomePage = requestPath === scopePath || requestPath === `${scopePath}index.html`;
+      const cacheKey = isHomePage ? "./" : request;
+      const cachedPage = await cache.match(cacheKey);
       const networkUpdate = fetch(request)
-        .then((response) => cacheSuccessfulResponse(cache, "./", response))
+        .then((response) => cacheSuccessfulResponse(cache, cacheKey, response))
         .catch(() => null);
 
-      // Serve the last known page immediately; refresh it in the background.
+      // Serve only the matching page from cache; never substitute the homepage for another route.
       if (cachedPage) {
         event.waitUntil(networkUpdate);
         return cachedPage;
