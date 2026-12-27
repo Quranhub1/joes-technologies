@@ -8,11 +8,11 @@
     if (!item) return null;
     try {
       const value = JSON.parse(decodeURIComponent(item.slice(CONSENT_COOKIE.length + 1)));
-      return value && value.v === 1 ? value : null;
+      return value && value.v === 2 ? value : null;
     } catch { return null; }
   };
   const writeConsent = (analytics, advertising) => {
-    const value = { v: 1, necessary: true, analytics: !!analytics, advertising: !!advertising, updated: new Date().toISOString() };
+    const value = { v: 2, necessary: true, analytics: !!analytics, advertising: !!advertising, updated: new Date().toISOString() };
     document.cookie = CONSENT_COOKIE + "=" + encodeURIComponent(JSON.stringify(value)) + "; Max-Age=" + MAX_AGE + "; Path=/; SameSite=Lax; Secure";
     return value;
   };
