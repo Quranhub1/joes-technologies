@@ -111,7 +111,7 @@
     }
     closePanel();
   }
-  confirm.addEventListener("click", () => saveChoice(true, true));
+  confirm.addEventListener("click", () => saveChoice(false, true));
   dismiss.addEventListener("click", () => saveChoice(false, false));
   customize.addEventListener("click", () => {
     const show = details.hidden;
