@@ -1,4 +1,4 @@
-const CACHE_VERSION = "joes-tech-v7";
+const CACHE_VERSION = "joes-tech-v8";
 const CORE_ASSETS = [
   "./",
   "./assets/css/main.css",
@@ -7,8 +7,12 @@ const CORE_ASSETS = [
   "./assets/css/navigation-layout.css",
   "./assets/css/page-sections.css",
   "./assets/css/project-effects.css",
+  "./assets/css/consultancy-pages.css",
+  "./assets/css/portfolio-filters.css",
   "./assets/css/contact-responsive.css",
   "./assets/js/main.js",
+  "./assets/js/project-planner.js",
+  "./assets/js/portfolio-filters.js",
   "./assets/css/cookie-consent.css",
   "./assets/js/cookie-consent.js",
   "./assets/js/modules/ambient-effects.js",
