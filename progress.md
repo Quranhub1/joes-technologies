@@ -18,3 +18,6 @@
 - Linked QuranHub directly to the v1.3.20 Android APK release download.
 - Linked Pulsemesh to the supplied successful Android CI workflow run (run 51955638340), clearly labelling it as build/check details rather than an app download.
 - Configured both card links to open their destinations in a new tab.
+## 2027-01-02 — Added Pulsemesh APK download
+- Replaced the Pulsemesh workflow-details link on the Services page with the successful run's signed APK artifact download.
+- The GitHub Actions artifact is delivered as a ZIP archive containing the APK and currently expires on 2027-03-26; the link is therefore labelled accurately as an APK ZIP download.
