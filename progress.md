@@ -21,3 +21,6 @@
 ## 2027-01-02 — Added Pulsemesh APK download
 - Replaced the Pulsemesh workflow-details link on the Services page with the successful run's signed APK artifact download.
 - The GitHub Actions artifact is delivered as a ZIP archive containing the APK and currently expires on 2027-03-26; the link is therefore labelled accurately as an APK ZIP download.
+
+## 2027-01-02 — Simplified Pulsemesh download button label
+- Changed the Services page button text to “Download Pulsemesh APK” so the action is immediately clear; the link still downloads the GitHub Actions artifact ZIP containing the APK.
