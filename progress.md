@@ -1,3 +1,9 @@
+## 2027-01-02 — Restored the visible homepage background image
+- Found the cause: an earlier `body::before { display:none!important }` rule was still suppressing the technology background image despite the later animation styles.
+- Explicitly restored the image layer with `display:block!important` and reduced the dark overlay so the existing image is visibly distinguishable behind the page content.
+- Preserved the integrated moving echo ripples in the ambient layer; no separate echo overlay was reintroduced.
+- Bumped homepage and stylesheet cache versions.
+
 ## 2027-01-02 — Integrated echo ripples into the existing background
 - Removed the separate echo-trails overlay and its homepage markup.
 - Added subtle concentric ripple bands as an additional animated gradient within the existing ambient background layer, so they move over the current technology image rather than creating another background.
