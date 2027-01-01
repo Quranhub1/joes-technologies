@@ -100,3 +100,54 @@ body > :not(.water-effects){position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){
   body::before,body::after{animation:none!important;transform:none!important;will-change:auto}
 }
+
+
+/* Horizontal echo waves: soft concentric signal rings travelling across the viewport. */
+.echo-trails{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+  contain:strict;
+  perspective:900px;
+}
+.echo-trails span{
+  position:absolute;
+  top:var(--echo-y);
+  left:-42vw;
+  width:clamp(280px,44vw,620px);
+  height:clamp(180px,30vw,420px);
+  border:1px solid rgba(75,231,225,.2);
+  border-radius:50%;
+  transform:translate3d(0,-50%,0) rotateX(58deg) scale(.72);
+  opacity:0;
+  background:radial-gradient(ellipse at center,transparent 52%,rgba(74,225,230,.025) 62%,transparent 72%);
+  box-shadow:0 0 18px rgba(48,205,225,.07),inset 0 0 20px rgba(72,215,235,.045);
+  animation:echoTravel var(--echo-speed) cubic-bezier(.2,.65,.3,1) var(--echo-delay) infinite;
+}
+.echo-trails span::before,.echo-trails span::after{
+  content:"";
+  position:absolute;
+  inset:9%;
+  border:1px solid rgba(90,158,255,.17);
+  border-radius:50%;
+}
+.echo-trails span::after{inset:20%;border-color:rgba(82,237,218,.15)}
+.echo-trails span:nth-child(1){--echo-y:24%;--echo-speed:15s;--echo-delay:-8s}
+.echo-trails span:nth-child(2){--echo-y:58%;--echo-speed:19s;--echo-delay:-13s;width:clamp(240px,36vw,510px);height:clamp(150px,25vw,350px)}
+.echo-trails span:nth-child(3){--echo-y:82%;--echo-speed:17s;--echo-delay:-4s;width:clamp(220px,32vw,460px);height:clamp(140px,22vw,310px)}
+@keyframes echoTravel{
+  0%{left:-45vw;opacity:0;transform:translate3d(0,-50%,0) rotateX(58deg) scale(.68)}
+  12%{opacity:.72}
+  50%{opacity:.42;transform:translate3d(0,-50%,0) rotateX(58deg) scale(1)}
+  88%{opacity:.22}
+  100%{left:110vw;opacity:0;transform:translate3d(0,-50%,0) rotateX(58deg) scale(1.18)}
+}
+body > :not(.water-effects):not(.echo-trails){position:relative;z-index:1}
+@media(max-width:760px){
+  .echo-trails span{width:72vw;height:48vw}
+}
+@media(prefers-reduced-motion:reduce){
+  .echo-trails{display:none!important}
+}
