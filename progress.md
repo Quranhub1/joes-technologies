@@ -1,3 +1,9 @@
+## 2027-01-02 — Fixed visible animated homepage background
+- Verified that the homepage loads the main stylesheet, which imports ambient-effects.css; corrected the actual layering problem by moving animated image and light layers from the root element to the isolated body stacking context.
+- Increased the visibility of the cyan/blue ambient light and shortened the animation cycle so movement is easier to notice.
+- Added cache-busting version strings to the homepage stylesheet link and the ambient-effects import so browsers request the updated CSS.
+- Preserved responsive behavior and prefers-reduced-motion accessibility.
+
 ## 2027-01-02 — Fixed animated background layer visibility
 - Corrected the stacking order of the animated background and ambient-light pseudo-elements so they render above the root canvas and behind page content.
 - Explicitly placed the body content above those background layers while retaining pointer-event pass-through and reduced-motion accessibility.
