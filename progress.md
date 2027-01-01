@@ -12,3 +12,9 @@
 ## 2027-01-02 — Expanded page-level SEO targeting
 - Rewrote service, industry, technology, portfolio, project, about, contact, FAQ, planner and knowledge-centre meta descriptions with distinct, relevant search intent and service terminology.
 - Avoided indiscriminate keyword stuffing; descriptions reflect each page's actual subject. Google does not use the meta keywords tag for ranking, so topical coverage is expressed through page-specific descriptions and existing visible content instead.
+
+## 2027-01-02 — Added an applications section to Services
+- Added a dedicated “Our applications” section to the Services page with separate QuranHub and Pulsemesh cards.
+- Linked QuranHub directly to the v1.3.20 Android APK release download.
+- Linked Pulsemesh to the supplied successful Android CI workflow run (run 51955638340), clearly labelling it as build/check details rather than an app download.
+- Configured both card links to open their destinations in a new tab.
