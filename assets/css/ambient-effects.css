@@ -38,3 +38,62 @@ body > .scroll-progress > .scroll-progress__fill{position:absolute;inset:0 auto 
 /* High-visibility scroll meter fixed to the viewport, independent of body stacking. */
 html > .scroll-progress{position:fixed!important;inset:0 0 auto 0!important;width:100%!important;height:4px!important;display:block!important;z-index:2147483647!important;pointer-events:none!important;background:rgba(255,255,255,.22)!important;overflow:hidden!important}
 html > .scroll-progress > .scroll-progress__fill{position:absolute!important;inset:0 auto 0 0!important;width:100%!important;height:100%!important;display:block!important;background:linear-gradient(90deg,#35f0d0 0%,#36a8ff 55%,#bd83ff 100%)!important;box-shadow:0 0 12px rgba(53,240,208,.9)!important;transform-origin:left center!important}
+
+
+/* Animated full-page technology backdrop: slow cinematic drift and ambient light. */
+html{
+  position:relative;
+  isolation:isolate;
+  background-color:#070c1b!important;
+  background-image:none!important;
+  background-attachment:initial!important;
+}
+html::before{
+  content:"";
+  position:fixed;
+  inset:-5%;
+  z-index:-1;
+  pointer-events:none;
+  background-image:
+    linear-gradient(180deg,rgba(7,12,27,.68),rgba(7,12,27,.82)),
+    url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2400&q=85");
+  background-position:center center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  transform:scale(1.06);
+  transform-origin:center;
+  will-change:transform,background-position;
+  animation:technologyBackdropDrift 42s ease-in-out infinite alternate;
+}
+html::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.72;
+  background:
+    radial-gradient(ellipse at 18% 24%,rgba(42,210,205,.14),transparent 38%),
+    radial-gradient(ellipse at 82% 68%,rgba(91,119,255,.17),transparent 42%),
+    linear-gradient(115deg,transparent 28%,rgba(100,227,210,.035) 48%,transparent 66%);
+  background-size:150% 150%,160% 160%,220% 100%;
+  background-position:0% 20%,100% 80%,120% 0;
+  animation:ambientLightFlow 26s ease-in-out infinite alternate;
+}
+@keyframes technologyBackdropDrift{
+  0%{transform:scale(1.06) translate3d(-.6%,.2%,0);background-position:48% 48%}
+  50%{transform:scale(1.12) translate3d(.4%,-.4%,0);background-position:54% 52%}
+  100%{transform:scale(1.08) translate3d(-.2%,.5%,0);background-position:50% 56%}
+}
+@keyframes ambientLightFlow{
+  0%{background-position:0% 20%,100% 80%,120% 0}
+  50%{background-position:48% 52%,48% 35%,45% 0}
+  100%{background-position:100% 75%,0% 20%,-20% 0}
+}
+@media(max-width:760px){
+  html::before{inset:-2%;animation-duration:55s}
+  html::after{opacity:.5;animation-duration:34s}
+}
+@media(prefers-reduced-motion:reduce){
+  html::before,html::after{animation:none!important;transform:none!important;will-change:auto}
+}
