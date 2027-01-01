@@ -1,3 +1,8 @@
+## 2027-01-02 — Fixed animated background layer visibility
+- Corrected the stacking order of the animated background and ambient-light pseudo-elements so they render above the root canvas and behind page content.
+- Explicitly placed the body content above those background layers while retaining pointer-event pass-through and reduced-motion accessibility.
+- This fixes the previous implementation where negative stacking placed the effects behind the document canvas.
+
 ## 2027-01-02 — Animated homepage background
 - Added a slow cinematic pan/zoom animation to the full-page technology background image.
 - Added independently drifting cyan/blue ambient light gradients to create depth without obscuring page content.
