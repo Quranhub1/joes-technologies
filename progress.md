@@ -1,3 +1,9 @@
+## 2027-01-02 — Added horizontal moving echo waves
+- Added three staggered concentric echo-wave bands that travel continuously from left to right across the viewport.
+- Used translucent cyan/blue rings, subtle glow and perspective distortion to create a signal-ripple effect without blocking clicks or obscuring content.
+- Added responsive sizing and disabled the effect for visitors who prefer reduced motion.
+- Updated stylesheet cache versions so the homepage requests the new effect CSS.
+
 ## 2027-01-02 — Fixed visible animated homepage background
 - Verified that the homepage loads the main stylesheet, which imports ambient-effects.css; corrected the actual layering problem by moving animated image and light layers from the root element to the isolated body stacking context.
 - Increased the visibility of the cyan/blue ambient light and shortened the animation cycle so movement is easier to notice.
