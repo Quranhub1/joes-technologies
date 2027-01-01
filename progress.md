@@ -1,3 +1,9 @@
+## 2027-01-02 — Restored background image on the root page canvas
+- Identified a later `html { background: ... !important }` shorthand that reset the root background image declaration.
+- Moved the technology image and readable dark gradient directly onto the root `html` canvas with explicit important background properties; the image no longer depends on the body pseudo-element stacking layer.
+- Disabled the redundant body pseudo-element image to prevent competing background layers; retained the existing animated ambient/echo effects above the page canvas.
+- Updated homepage and stylesheet cache versions to request the corrected CSS.
+
 ## 2027-01-02 — Restored the visible homepage background image
 - Found the cause: an earlier `body::before { display:none!important }` rule was still suppressing the technology background image despite the later animation styles.
 - Explicitly restored the image layer with `display:block!important` and reduced the dark overlay so the existing image is visibly distinguishable behind the page content.
