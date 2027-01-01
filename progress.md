@@ -8,3 +8,7 @@
 - Strengthened Organization and WebPage structured data with a sales contact point, representative image and crawlable service links.
 - Refreshed sitemap last-modified dates while preserving canonical public page URLs and the robots.txt sitemap reference.
 - Google controls whether and when pages are indexed and how search snippets are displayed; these changes improve discoverability signals but do not guarantee rankings or a particular result layout.
+
+## 2027-01-02 — Expanded page-level SEO targeting
+- Rewrote service, industry, technology, portfolio, project, about, contact, FAQ, planner and knowledge-centre meta descriptions with distinct, relevant search intent and service terminology.
+- Avoided indiscriminate keyword stuffing; descriptions reflect each page's actual subject. Google does not use the meta keywords tag for ranking, so topical coverage is expressed through page-specific descriptions and existing visible content instead.
