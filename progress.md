@@ -1,3 +1,9 @@
+## 2027-01-02 — Integrated echo ripples into the existing background
+- Removed the separate echo-trails overlay and its homepage markup.
+- Added subtle concentric ripple bands as an additional animated gradient within the existing ambient background layer, so they move over the current technology image rather than creating another background.
+- Preserved the existing background image, ambient lighting, pan/zoom motion, responsive behavior and reduced-motion handling.
+- Updated stylesheet cache versions for the integrated effect.
+
 ## 2027-01-02 — Added horizontal moving echo waves
 - Added three staggered concentric echo-wave bands that travel continuously from left to right across the viewport.
 - Used translucent cyan/blue rings, subtle glow and perspective distortion to create a signal-ripple effect without blocking clicks or obscuring content.
