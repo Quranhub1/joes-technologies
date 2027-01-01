@@ -77,10 +77,11 @@ body::after{
     radial-gradient(ellipse at 12% 28%,rgba(0,231,211,.23),transparent 34%),
     radial-gradient(ellipse at 88% 72%,rgba(73,119,255,.25),transparent 39%),
     radial-gradient(ellipse at 52% 110%,rgba(0,190,255,.15),transparent 42%),
-    linear-gradient(112deg,transparent 30%,rgba(99,240,230,.12) 48%,transparent 65%);
-  background-size:150% 150%,160% 160%,140% 140%,240% 100%;
-  background-position:0% 15%,100% 85%,50% 100%,120% 0;
-  animation:jtAmbientFlow 17s ease-in-out infinite alternate;
+    linear-gradient(112deg,transparent 30%,rgba(99,240,230,.12) 48%,transparent 65%),
+    repeating-radial-gradient(ellipse at center,transparent 0 42px,rgba(75,231,225,.085) 43px 44px,transparent 45px 70px,rgba(90,158,255,.065) 71px 72px,transparent 73px 105px);
+  background-size:150% 150%,160% 160%,140% 140%,240% 100%,620px 360px;
+  background-position:0% 15%,100% 85%,50% 100%,120% 0,-620px 18%;
+  animation:jtAmbientFlow 17s ease-in-out infinite alternate,jtEchoDrift 24s linear infinite;
 }
 body > :not(.water-effects){position:relative;z-index:1}
 @keyframes jtBackdropMove{
@@ -89,65 +90,18 @@ body > :not(.water-effects){position:relative;z-index:1}
   100%{transform:scale(1.08) translate3d(-.4%,.8%,0);background-position:50% 60%}
 }
 @keyframes jtAmbientFlow{
-  0%{background-position:0% 15%,100% 85%,50% 100%,120% 0}
-  50%{background-position:55% 48%,45% 35%,60% 45%,45% 0}
-  100%{background-position:100% 80%,0% 15%,35% 0,-20% 0}
+  0%{background-position:0% 15%,100% 85%,50% 100%,120% 0,-620px 18%}
+  50%{background-position:55% 48%,45% 35%,60% 45%,45% 0,50vw 50%}
+  100%{background-position:100% 80%,0% 15%,35% 0,-20% 0,100vw 82%}
+}
+@keyframes jtEchoDrift{
+  from{background-position:-620px 18%}
+  to{background-position:100vw 82%}
 }
 @media(max-width:760px){
   body::before{inset:-4%;animation-duration:32s}
-  body::after{opacity:.68;animation-duration:23s}
+  body::after{opacity:.68;animation-duration:23s,30s}
 }
 @media(prefers-reduced-motion:reduce){
   body::before,body::after{animation:none!important;transform:none!important;will-change:auto}
-}
-
-
-/* Horizontal echo waves: soft concentric signal rings travelling across the viewport. */
-.echo-trails{
-  position:fixed;
-  inset:0;
-  z-index:0;
-  overflow:hidden;
-  pointer-events:none;
-  contain:strict;
-  perspective:900px;
-}
-.echo-trails span{
-  position:absolute;
-  top:var(--echo-y);
-  left:-42vw;
-  width:clamp(280px,44vw,620px);
-  height:clamp(180px,30vw,420px);
-  border:1px solid rgba(75,231,225,.2);
-  border-radius:50%;
-  transform:translate3d(0,-50%,0) rotateX(58deg) scale(.72);
-  opacity:0;
-  background:radial-gradient(ellipse at center,transparent 52%,rgba(74,225,230,.025) 62%,transparent 72%);
-  box-shadow:0 0 18px rgba(48,205,225,.07),inset 0 0 20px rgba(72,215,235,.045);
-  animation:echoTravel var(--echo-speed) cubic-bezier(.2,.65,.3,1) var(--echo-delay) infinite;
-}
-.echo-trails span::before,.echo-trails span::after{
-  content:"";
-  position:absolute;
-  inset:9%;
-  border:1px solid rgba(90,158,255,.17);
-  border-radius:50%;
-}
-.echo-trails span::after{inset:20%;border-color:rgba(82,237,218,.15)}
-.echo-trails span:nth-child(1){--echo-y:24%;--echo-speed:15s;--echo-delay:-8s}
-.echo-trails span:nth-child(2){--echo-y:58%;--echo-speed:19s;--echo-delay:-13s;width:clamp(240px,36vw,510px);height:clamp(150px,25vw,350px)}
-.echo-trails span:nth-child(3){--echo-y:82%;--echo-speed:17s;--echo-delay:-4s;width:clamp(220px,32vw,460px);height:clamp(140px,22vw,310px)}
-@keyframes echoTravel{
-  0%{left:-45vw;opacity:0;transform:translate3d(0,-50%,0) rotateX(58deg) scale(.68)}
-  12%{opacity:.72}
-  50%{opacity:.42;transform:translate3d(0,-50%,0) rotateX(58deg) scale(1)}
-  88%{opacity:.22}
-  100%{left:110vw;opacity:0;transform:translate3d(0,-50%,0) rotateX(58deg) scale(1.18)}
-}
-body > :not(.water-effects):not(.echo-trails){position:relative;z-index:1}
-@media(max-width:760px){
-  .echo-trails span{width:72vw;height:48vw}
-}
-@media(prefers-reduced-motion:reduce){
-  .echo-trails{display:none!important}
 }
