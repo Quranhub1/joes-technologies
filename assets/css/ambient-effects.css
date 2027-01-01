@@ -41,18 +41,22 @@ html > .scroll-progress > .scroll-progress__fill{position:absolute!important;ins
 
 
 /* Animated full-page technology backdrop: slow cinematic drift and ambient light. */
+/* Keep animated pseudo-layers above the canvas but behind all page content. */
+body{position:relative!important;z-index:1!important;background:transparent!important}
+
 html{
   position:relative;
   isolation:isolate;
   background-color:#070c1b!important;
   background-image:none!important;
   background-attachment:initial!important;
+  min-height:100%;
 }
 html::before{
   content:"";
   position:fixed;
   inset:-5%;
-  z-index:-1;
+  z-index:0;
   pointer-events:none;
   background-image:
     linear-gradient(180deg,rgba(7,12,27,.68),rgba(7,12,27,.82)),
@@ -69,7 +73,7 @@ html::after{
   content:"";
   position:fixed;
   inset:0;
-  z-index:-1;
+  z-index:0;
   pointer-events:none;
   opacity:.72;
   background:
