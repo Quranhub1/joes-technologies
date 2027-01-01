@@ -1,3 +1,12 @@
+## 2027-01-02 — Homepage conversion-focused restructuring
+- Replaced desktop and mobile primary navigation with Services, Packages, Work, Contact and a direct WhatsApp action; About and Knowledge Centre remain accessible from the footer.
+- Reworked the hero headline, calls to action and trust copy around website launches, WhatsApp automation and business-software fixes.
+- Replaced the generic ten-card directory (including the duplicate Industry systems/Industry solutions entries) with four defined-scope service packages.
+- Expanded featured work to include the live SPCHS website plus clearly labelled pharmacy/clinic and WhatsApp automation solution concepts; avoided invented savings, revenue or performance metrics.
+- Replaced the bottom enquiry banner with WhatsApp messaging and a contact-page booking/deposit enquiry path.
+- Set the homepage copyright year to 2027.
+- Pricing amounts and a direct payment checkout URL were not supplied, so the package cards state that a written fixed quote is confirmed before kickoff and the booking link collects the deposit/payment details through Contact rather than pretending a payment gateway is connected.
+
 # Project Progress
 ## 2027-01-02 — QuranHub app download
 - Added a dedicated QuranHub mobile-app section to the homepage with the supplied Android APK download link (GitHub Releases v1.3.20).
