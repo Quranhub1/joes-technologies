@@ -1,3 +1,8 @@
+## 2027-01-02 — Animated homepage background
+- Added a slow cinematic pan/zoom animation to the full-page technology background image.
+- Added independently drifting cyan/blue ambient light gradients to create depth without obscuring page content.
+- Tuned animation timing for mobile and disabled all background motion when the visitor prefers reduced motion.
+
 ## 2027-01-02 — Homepage conversion-focused restructuring
 - Replaced desktop and mobile primary navigation with Services, Packages, Work, Contact and a direct WhatsApp action; About and Knowledge Centre remain accessible from the footer.
 - Reworked the hero headline, calls to action and trust copy around website launches, WhatsApp automation and business-software fixes.
