@@ -178,3 +178,114 @@ body.jt-cursor-active::before{opacity:1}
 @media(prefers-reduced-motion:reduce){
   body::before{display:none!important;transition:none!important}
 }
+
+
+/* Performance correction: each ambient effect now has its own compositor-friendly animation. */
+body::after{display:none!important;animation:none!important}
+body::before{display:none!important;content:none!important}
+body > .jt-ambient-stage{
+  position:fixed!important;
+  inset:0!important;
+  z-index:0!important;
+  display:block!important;
+  overflow:hidden!important;
+  pointer-events:none!important;
+  contain:strict;
+}
+.jt-ambient-stage .jt-ambient-layer{
+  position:absolute;
+  inset:-18%;
+  pointer-events:none;
+  transform:translate3d(0,0,0);
+  backface-visibility:hidden;
+  will-change:transform,opacity;
+}
+.jt-ambient-aurora{
+  background:
+    radial-gradient(ellipse at 22% 35%,rgba(0,229,211,.21),transparent 36%),
+    radial-gradient(ellipse at 78% 68%,rgba(65,111,255,.21),transparent 39%),
+    radial-gradient(ellipse at 52% 105%,rgba(0,180,255,.12),transparent 42%);
+  filter:blur(13px);
+  opacity:.8;
+  animation:jtAuroraDrift 31s ease-in-out infinite alternate;
+}
+.jt-ambient-beam{
+  inset:-40% -70%!important;
+  background:linear-gradient(112deg,transparent 46%,rgba(79,233,225,.015) 48%,rgba(96,235,255,.15) 49.5%,rgba(117,174,255,.07) 50.5%,transparent 53%);
+  opacity:.9;
+  animation:jtBeamSweep 19s linear infinite;
+}
+.jt-ambient-grid{
+  inset:-10%!important;
+  background:
+    repeating-linear-gradient(28deg,transparent 0 118px,rgba(102,219,232,.065) 119px,transparent 120px 190px),
+    repeating-linear-gradient(152deg,transparent 0 155px,rgba(99,154,255,.055) 156px,transparent 157px 240px);
+  opacity:.52;
+  animation:jtNetworkDrift 43s linear infinite;
+}
+.jt-ambient-echo{
+  inset:-20%!important;
+  background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 72px,rgba(76,226,223,.075) 73px 74px,transparent 75px 125px);
+  opacity:.6;
+  animation:jtEchoIndependent 38s linear infinite;
+}
+.jt-ambient-particles{inset:0!important;overflow:hidden}
+.jt-ambient-particles i{
+  position:absolute;
+  left:var(--particle-x);
+  top:var(--particle-y);
+  width:var(--particle-size);
+  height:var(--particle-size);
+  border-radius:50%;
+  background:rgba(137,239,255,.8);
+  box-shadow:0 0 9px rgba(89,221,255,.48);
+  opacity:0;
+  animation:jtParticleFloat var(--particle-duration) linear var(--particle-delay) infinite;
+  will-change:transform,opacity;
+}
+.jt-cursor-spotlight{
+  position:absolute;
+  left:0;top:0;
+  width:480px;height:480px;
+  margin:-240px 0 0 -240px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(64,239,220,.19) 0%,rgba(65,163,255,.105) 34%,rgba(65,163,255,0) 70%);
+  opacity:0;
+  transform:translate3d(-1000px,-1000px,0);
+  will-change:transform,opacity;
+  transition:opacity .2s ease;
+}
+.jt-ambient-stage.jt-cursor-active .jt-cursor-spotlight{opacity:1}
+@keyframes jtAuroraDrift{
+  from{transform:translate3d(-2.5%,1.5%,0) scale(.96)}
+  to{transform:translate3d(2.5%,-1.5%,0) scale(1.06)}
+}
+@keyframes jtBeamSweep{
+  from{transform:translate3d(-18%,0,0) rotate(-5deg)}
+  to{transform:translate3d(18%,0,0) rotate(-5deg)}
+}
+@keyframes jtNetworkDrift{
+  from{transform:translate3d(-1.5%,-1%,0)}
+  to{transform:translate3d(1.5%,1%,0)}
+}
+@keyframes jtEchoIndependent{
+  from{transform:translate3d(-1.2%,0,0) scale(.96)}
+  to{transform:translate3d(1.2%,0,0) scale(1.04)}
+}
+@keyframes jtParticleFloat{
+  0%{transform:translate3d(0,18px,0);opacity:0}
+  12%{opacity:.55}
+  78%{opacity:.38}
+  100%{transform:translate3d(var(--particle-drift),-110vh,0);opacity:0}
+}
+@media(max-width:760px){
+  .jt-ambient-aurora{opacity:.58;filter:blur(17px);animation-duration:39s}
+  .jt-ambient-beam{opacity:.55;animation-duration:27s}
+  .jt-ambient-grid{opacity:.32;animation-duration:55s}
+  .jt-ambient-echo{opacity:.38;animation-duration:48s}
+  .jt-cursor-spotlight{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .jt-ambient-stage .jt-ambient-layer,.jt-ambient-particles i{animation:none!important;will-change:auto}
+  .jt-cursor-spotlight{display:none!important}
+}
