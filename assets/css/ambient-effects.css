@@ -122,3 +122,38 @@ body{min-height:100vh!important;background:transparent!important}
 body::before{display:none!important;content:none!important}
 @media(max-width:760px){html{background-attachment:scroll!important}}
 @media(prefers-reduced-motion:reduce){html{background-attachment:scroll!important}}
+
+
+/* Rich ambient motion: all effects are gradient layers over the existing root-canvas image. */
+body::after{
+  opacity:.88;
+  background:
+    radial-gradient(ellipse at 14% 18%,rgba(0,238,211,.22),transparent 36%),
+    radial-gradient(ellipse at 84% 78%,rgba(75,119,255,.23),transparent 40%),
+    radial-gradient(ellipse at 52% 112%,rgba(0,190,255,.13),transparent 42%),
+    linear-gradient(112deg,transparent 28%,rgba(91,242,230,.16) 43%,rgba(124,175,255,.09) 49%,transparent 65%),
+    linear-gradient(116deg,transparent 0 42%,rgba(83,211,255,.10) 48%,transparent 54% 100%),
+    linear-gradient(28deg,transparent 0 47%,rgba(71,224,220,.075) 49%,transparent 51% 100%),
+    radial-gradient(circle,rgba(119,240,255,.34) 0 1px,transparent 2px),
+    radial-gradient(circle,rgba(122,177,255,.27) 0 1px,transparent 2px),
+    repeating-radial-gradient(ellipse at center,transparent 0 42px,rgba(75,231,225,.075) 43px 44px,transparent 45px 70px,rgba(90,158,255,.055) 71px 72px,transparent 73px 105px),
+    radial-gradient(ellipse at 50% 0%,rgba(56,224,210,.10),transparent 58%);
+  background-size:
+    155% 155%,160% 160%,140% 140%,240% 100%,210% 100%,190% 100%,
+    118px 118px,173px 173px,620px 360px,180% 160%;
+  background-position:
+    0% 15%,100% 85%,50% 100%,120% 0,160% 0,-120% 100%,
+    12px 28px,66px 81px,-620px 18%,50% -20%;
+  animation:jtRichAmbient 25s ease-in-out infinite alternate,jtEchoDrift 24s linear infinite;
+}
+@keyframes jtRichAmbient{
+  0%{background-position:0% 15%,100% 85%,50% 100%,120% 0,160% 0,-120% 100%,12px 28px,66px 81px,-620px 18%,50% -20%}
+  50%{background-position:55% 48%,45% 35%,60% 45%,45% 0,40% 0,35% 100%,58px 82px,120px 22px,50vw 50%,35% 25%}
+  100%{background-position:100% 80%,0% 15%,35% 0,-20% 0,-40% 0,120% 100%,118px 118px,173px 173px,100vw 82%,80% 60%}
+}
+@media(max-width:760px){
+  body::after{opacity:.64;background-size:180% 180%,180% 180%,160% 160%,300% 100%,260% 100%,240% 100%,150px 150px,210px 210px,760px 440px,220% 180%;animation-duration:32s,34s}
+}
+@media(prefers-reduced-motion:reduce){
+  body::after{animation:none!important}
+}
