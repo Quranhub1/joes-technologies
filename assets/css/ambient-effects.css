@@ -157,3 +157,24 @@ body::after{
 @media(prefers-reduced-motion:reduce){
   body::after{animation:none!important}
 }
+
+
+/* Interactive cursor spotlight: a soft local glow over the existing background canvas. */
+body::before{
+  display:block!important;
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:radial-gradient(circle 230px at var(--jt-cursor-x,50%) var(--jt-cursor-y,50%),rgba(65,235,222,.16) 0%,rgba(58,157,255,.085) 34%,rgba(58,157,255,0) 72%);
+  opacity:0;
+  transition:opacity .28s ease;
+}
+body.jt-cursor-active::before{opacity:1}
+@media(hover:none),(pointer:coarse){
+  body::before{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body::before{display:none!important;transition:none!important}
+}
