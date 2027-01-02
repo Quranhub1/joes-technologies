@@ -1,3 +1,9 @@
+## 2027-01-02 — Agency directory visibility research
+- Identified additional Uganda and international agency directories after the user's Clutch setup: TechBehemoths, Find.ug, Sortlist, WCN Uganda, Yellow Pages Uganda, DesignRush, Finder Uganda and East Africa Tenders.
+- Prioritized TechBehemoths, Find.ug, Sortlist and WCN Uganda for technology-service discovery. Find.ug advertises free business listings; TechBehemoths has a direct agency listing flow.
+- Prepared company positioning from the live homepage: Uganda-based technology studio offering business websites, web/software development, WhatsApp automation, business applications and mobile apps; website https://joestechnologies.linkpc.net/; WhatsApp +256 788 326 305.
+- Account creation and profile submissions remain pending because they require authenticated account access and owner confirmation of business address, contact email, company size, founding year and budget ranges. No listing or review was represented as submitted.
+
 ## 2027-01-02 — Decoupled and smoothed ambient background motion
 - Replaced the single multi-background-position animation with separate aurora, light-beam, network-grid, echo-ring and particle elements, each running its own independent transform/opacity animation.
 - Moved motion to compositor-friendly transforms and reduced expensive full-viewport background-position repainting to eliminate animation layers stalling one another.
