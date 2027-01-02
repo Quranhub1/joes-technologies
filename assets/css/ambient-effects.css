@@ -144,7 +144,7 @@ body::after{
   background-position:
     0% 15%,100% 85%,50% 100%,120% 0,160% 0,-120% 100%,
     12px 28px,66px 81px,-620px 18%,50% -20%;
-  animation:jtRichAmbient 25s ease-in-out infinite alternate,jtEchoDrift 24s linear infinite;
+  animation:jtRichAmbient 25s ease-in-out infinite alternate;
 }
 @keyframes jtRichAmbient{
   0%{background-position:0% 15%,100% 85%,50% 100%,120% 0,160% 0,-120% 100%,12px 28px,66px 81px,-620px 18%,50% -20%}
@@ -152,7 +152,7 @@ body::after{
   100%{background-position:100% 80%,0% 15%,35% 0,-20% 0,-40% 0,120% 100%,118px 118px,173px 173px,100vw 82%,80% 60%}
 }
 @media(max-width:760px){
-  body::after{opacity:.64;background-size:180% 180%,180% 180%,160% 160%,300% 100%,260% 100%,240% 100%,150px 150px,210px 210px,760px 440px,220% 180%;animation-duration:32s,34s}
+  body::after{opacity:.64;background-size:180% 180%,180% 180%,160% 160%,300% 100%,260% 100%,240% 100%,150px 150px,210px 210px,760px 440px,220% 180%;animation-duration:32s}
 }
 @media(prefers-reduced-motion:reduce){
   body::after{animation:none!important}
