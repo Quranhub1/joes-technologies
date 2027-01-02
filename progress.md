@@ -1,3 +1,9 @@
+## 2027-01-02 — Added interactive cursor glow
+- Added a soft cyan/blue spotlight that follows mouse movement over the existing technology background image.
+- Implemented pointer tracking with passive pointer events and requestAnimationFrame updates to limit unnecessary rendering work.
+- Restricted the effect to fine-pointer devices; disabled it for touch-first devices and visitors who prefer reduced motion.
+- Kept the glow pointer-transparent and behind page content, and refreshed stylesheet cache versions.
+
 ## 2027-01-02 — Expanded ambient background effects
 - Added animated aurora-style cyan/blue light fields, diagonal moving light beams, subtle floating particle points and fine network-line accents as gradient layers in the existing ambient background pseudo-element.
 - Kept the original technology background image on the root page canvas; no replacement image or additional full-screen DOM overlay was introduced.
