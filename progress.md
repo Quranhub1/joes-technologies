@@ -1,3 +1,9 @@
+## 2027-01-02 — Decoupled and smoothed ambient background motion
+- Replaced the single multi-background-position animation with separate aurora, light-beam, network-grid, echo-ring and particle elements, each running its own independent transform/opacity animation.
+- Moved motion to compositor-friendly transforms and reduced expensive full-viewport background-position repainting to eliminate animation layers stalling one another.
+- Rebuilt cursor glow as its own spotlight element with interpolated requestAnimationFrame tracking, separate from ambient animation timing.
+- Preserved the original root-canvas technology image, pointer-event pass-through, mobile tuning and reduced-motion behavior; refreshed cache versions.
+
 ## 2027-01-02 — Added interactive cursor glow
 - Added a soft cyan/blue spotlight that follows mouse movement over the existing technology background image.
 - Implemented pointer tracking with passive pointer events and requestAnimationFrame updates to limit unnecessary rendering work.
