@@ -1,3 +1,9 @@
+## 2027-01-02 — Expanded ambient background effects
+- Added animated aurora-style cyan/blue light fields, diagonal moving light beams, subtle floating particle points and fine network-line accents as gradient layers in the existing ambient background pseudo-element.
+- Kept the original technology background image on the root page canvas; no replacement image or additional full-screen DOM overlay was introduced.
+- Preserved the existing echo-ripple motion, page-content layering, pointer-event pass-through and reduced-motion accessibility; tuned effect intensity and scale for mobile.
+- Bumped the ambient stylesheet cache version in the homepage and main CSS import.
+
 ## 2027-01-02 — Restored background image on the root page canvas
 - Identified a later `html { background: ... !important }` shorthand that reset the root background image declaration.
 - Moved the technology image and readable dark gradient directly onto the root `html` canvas with explicit important background properties; the image no longer depends on the body pseudo-element stacking layer.
